@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https:; base-uri 'none'; form-action 'none'; style-src 'self'; script-src 'self'; object-src 'none'">
+<title>KnowledgePilot · Document intelligence</title><link rel="stylesheet" href="./style.css"><script defer src="./app.js"></script></head>
+<body><main>
+<header><div class="eyebrow">OPEN-WEIGHT RAG WORKSPACE</div><h1>KnowledgePilot<span>.</span></h1><p>Ask better questions. See exactly where the answer came from.</p></header>
+<section class="panel" aria-labelledby="connection-title"><h2 id="connection-title">Connect your private workspace</h2>
+<p class="fine">This interface can be hosted on GitHub Pages. Documents go only to the backend you explicitly connect. Provider keys stay on that server. In hosted mode, passages and questions go to the configured inference providers. Never enter provider API keys here.</p>
+<form id="connect"><label for="backend">Backend origin</label><input id="backend" type="url" placeholder="https://your-private-api.example" autocomplete="off" required><label for="token">Workspace access token (not a model key)</label><input id="token" type="password" autocomplete="off" placeholder="Your private workspace token">
+<div class="actions"><button type="submit">Connect</button><button type="button" class="secondary" id="disconnect">Disconnect</button></div></form><p id="connection-status" role="status" class="fine">Not connected.</p></section>
+<div id="workspace" hidden>
+<div class="grid">
+<section class="panel" aria-labelledby="library-title"><div class="section-head"><h2 id="library-title">Document library</h2><button class="secondary" id="refresh">Refresh</button></div>
+<p class="fine">PDF, DOCX, TXT or Markdown · up to 2 MiB/file · 20 documents.</p>
+<form id="upload"><label for="file">Add a document</label><input type="file" id="file" accept=".pdf,.docx,.txt,.md" required><button type="submit" id="upload-btn">Upload &amp; index</button></form>
+<p id="upload-status" role="status" class="fine"></p><div id="documents"></div></section>
+<section class="panel chat" aria-labelledby="chat-title"><h2 id="chat-title">Ask your documents</h2><p class="fine">Select one or more ready documents in your library. Each question is independent in this version.</p>
+<form id="ask"><label for="question">Your question</label><textarea id="question" maxlength="1200" rows="3" placeholder="What are the main conclusions?"></textarea><button type="submit" id="ask-btn">Ask</button></form>
+<p id="ask-status" role="status" class="fine"></p><section id="answer" hidden aria-label="Answer"><h3>Answer</h3><div id="answer-text"></div><h3>Sources</h3><div id="sources"></div><details><summary>Tool execution timeline</summary><ol id="trace"></ol></details></section></section>
+</div>
+<section class="panel" aria-labelledby="usage-title"><h2 id="usage-title">Free-mode usage</h2><p id="usage" class="fine"></p><p class="fine">Application limits stop new calls before the configured daily allowance. The provider account must remain on a free-only plan; the application has no paid-model fallback.</p></section></div>
+<footer>Private workspace · bounded tool calls · source-backed answers</footer>
+</main></body></html>
